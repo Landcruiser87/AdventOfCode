@@ -24,11 +24,11 @@ class JunctionBox():
     def pythagoras(self, start:tuple, end:tuple):
         x1, y1, z1 = start
         x2, y2, z2 = end
-                          #dx            #dy            #dz
         return math.sqrt((x2 - x1)**2 + (y2 - y1)**2 + (z2 - z1)**2)
-    
+                          #dx            #dy            #dz    
+
     def connect(self):
-        boxlimit: int = 20
+        boxlimit: int = len(self.points)
         results :list = []
         connections:defaultdict = defaultdict(set)
         boxpile = deque(combinations(self.points, 2))
@@ -37,12 +37,19 @@ class JunctionBox():
             dist = self.pythagoras(p1, p2)
             results.append((p1, p2, dist))
         results = sorted(results, key=lambda x:x[2])
-        connections = {box:{} for box in range(boxlimit)}
+        connections = {box:{box} for box in range(boxlimit)}
+        jbox1 = jbox2 = None
+        #Need to use a Disjoint Union-set algorithm (tree traversal)
         for i, (p1, p2, _) in enumerate(results):
-            if p1 not in connections and p2 not in connections:
-                pass
-            elif "pw" in connections:
-                pass
+            for connection in connections:
+                if p1 in connections[i]:
+                    jbox1 = connection
+                if p2 in connections[i]:
+                    jbox2 = connection
+
+            if jbox1 != jbox2:
+                connections[jbox1].union(jbox2)
+                del connections[jbox2]
 
         logger.info()
         return ""
