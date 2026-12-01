@@ -18,6 +18,7 @@ YEAR:int = 2025 #datetime.now().year
 @dataclass
 class JunctionBox():
     points:list = None
+
     def format(self):
         self.points = [tuple(map(int, x.split(","))) for x in self.points]
 
@@ -30,29 +31,28 @@ class JunctionBox():
     def connect(self):
         boxlimit: int = len(self.points)
         results :list = []
-        connections:defaultdict = defaultdict(set)
+        circuits:defaultdict = defaultdict(set)
         boxpile = deque(combinations(self.points, 2))
         while boxpile:
             p1, p2 = boxpile.popleft()
             dist = self.pythagoras(p1, p2)
             results.append((p1, p2, dist))
         results = sorted(results, key=lambda x:x[2])
-        connections = {box:{box} for box in range(boxlimit)}
         jbox1 = jbox2 = None
-        #Need to use a Disjoint Union-set algorithm (tree traversal)
         for i, (p1, p2, _) in enumerate(results):
-            for connection in connections:
-                if p1 in connections[i]:
+            for connection in circuits:
+                if p1 in circuits[i]:
                     jbox1 = connection
-                if p2 in connections[i]:
-                    jbox2 = connection
-
+                elif p2 in circuits[i]:
+                    jbox2 = connection 
+            
             if jbox1 != jbox2:
-                connections[jbox1].union(jbox2)
-                del connections[jbox2]
+                circuits[i][jbox1].union(jbox2)
+                del circuits[i][jbox2]
 
-        logger.info()
-        return ""
+        top3 = sorted(circuits, key=lambda x:len(x))
+
+        return top3[0] * top3[1] * top3[2]
 
 def problem_solver(dataset:list, part:int)->int:
     boxes = JunctionBox(points=dataset)
@@ -76,7 +76,7 @@ def part_A():
     #Solve puzzle w/testcase
     testcase = problem_solver(testdata, 1)
     #Assert testcase
-    assert testcase == 21, f"Test case A failed returned:{testcase}"
+    assert testcase == 40, f"Test case A failed returned:{testcase}"
     logger.info(f"Test case passed for part A")
     #Solve puzzle with full dataset
     answerA = problem_solver(data, 1)

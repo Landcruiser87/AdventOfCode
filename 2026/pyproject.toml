@@ -1,0 +1,25 @@
+[project]
+name = "aoc_2026"
+version = "0.1.0"
+description = "2026 Submissions for AOC"
+authors = [
+    {name = "landcruiser87",email = "andyheroy@gmail.com"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "percache (>=0.4.4,<0.5.0)",
+    "numpy (>=2.5.5,<3.0.0)",
+    "rich (>=15.0.0,<16.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "beautifulsoup4 (>=4.15.0,<5.0.0)",
+    "matplotlib (>=3.11.2,<4.0.0)",
+    "fonttools (<4.69.0)",
+    "scipy (>=1.18.1,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
