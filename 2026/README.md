@@ -8,7 +8,7 @@ These are my solutions for the [Advent of Code 2026](https://adventofcode.com/20
 
 | Day | Stars | Solution | Name                                                             | Speed Part A | Speed Part B | LOC |
 | --- | ----- | ---- | ---------------------------------------------------------------- | ----- | ----- | --- | 
-| 01  | ⭐⭐ | [Day1]() | |  ms |  ms |  |
+| 01  | ⭐⭐ | [Day1](https://github.com/Landcruiser87/AdventOfCode/blob/main/2026/day1.py) |[Dusty Shed](https://adventofcode.com/2026/day/1) | 54.82 ms | 31.71 ms | 65 |
 
 ### 🎄Setup🎄
 
