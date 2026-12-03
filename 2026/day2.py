@@ -10,12 +10,27 @@ from dataclasses import dataclass
 
 #Set day/year global variables
 DAY:int = 2 #datetime.now().day
-YEAR:int = 2025 #datetime.now().year
+YEAR:int = 2026 #datetime.now().year
 
-def problem_solver(dataset:list, part:int)->int:
+@dataclass
+class Optimus():
+    robot_path:str = ""
+    
+    def walk_it_out(self):
+        distance: int = 0
+        program   :str = "roygbv" * 2 
+        cur_pos : str = program[0]
+
+        for color in self.robot_path:
+            distance += program[program.index(cur_pos) + 1:].index(color) + 1
+            cur_pos = color
+        return distance
+
+def problem_solver(dataset:str, part:int)->int:
+    robot = Optimus(robot_path=dataset)
     if part == 1:
-        pass
-   
+        return robot.walk_it_out()
+    
     elif part == 2:
         pass
 
@@ -30,12 +45,12 @@ def part_A():
     logger.info("testdata table")
     [logger.info(row) for row in testdata]
     #Solve puzzle w/testcase
-    testcase = problem_solver(testdata, 1)
+    testcase = problem_solver(testdata[0], 1)
     #Assert testcase
-    assert testcase == 4277556, f"Test case A failed returned:{testcase}"
+    assert testcase == 53, f"Test case A failed returned:{testcase}"
     logger.info(f"Test case passed for part A")
     #Solve puzzle with full dataset
-    answerA = problem_solver(data, 1)
+    answerA = problem_solver(data[0], 1)
     return answerA
 
 @log_time
@@ -58,7 +73,7 @@ def part_B():
 
 def main():
     global data
-    data = support.pull_inputdata(DAY, YEAR, strip=False)
+    data = support.pull_inputdata(DAY, YEAR, strip=True)
     # Solve part A
     resultA = part_A()
     fails = []
@@ -92,5 +107,11 @@ if __name__ == "__main__":
 ########################################################
 #Notes
 #Part A Notes
+#For today's funzone we're following a robot as they traverse a farm in a series of color based
+# patterns.  roygbv are the options with their appropriate lettering.  Our robot has a directional
+# program that goes to the next indicated waypoint color.  We want to track the current
+# position of the robot as it traverses a large string of color options.  We return the 
+# distance the robot travelled.  
+
 ########################################################
 #Part B Notes

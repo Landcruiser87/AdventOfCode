@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 #Set day/year global variables
 DAY:int = 1 #datetime.now().day
-YEAR:int = 2025 #datetime.now().year
+YEAR:int = 2026 #datetime.now().year
 
 def problem_solver(dataset:list, part:int)->int:
     if part == 1:
