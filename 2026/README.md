@@ -9,8 +9,8 @@ These are my solutions for the [Advent of Code 2026](https://adventofcode.com/20
 | Day | Stars | Solution | Name                                                             | Speed Part A | Speed Part B | LOC |
 | --- | ----- | ---- | ---------------------------------------------------------------- | ----- | ----- | --- | 
 | 01  | ⭐⭐ | [Day1](https://github.com/Landcruiser87/AdventOfCode/blob/main/2026/day1.py) |[Dusty Shed](https://adventofcode.com/2026/day/1) | 54.82 ms | 31.71 ms | 65 |
-| 02  |  | [Day2](https://github.com/Landcruiser87/AdventOfCode/blob/main/2026/day2.py) |[Gift Shop](https://adventofcode.com/2026/day/2) |  ms |  ms |  |
-
+| 02  | ⭐⭐| [Day2](https://github.com/Landcruiser87/AdventOfCode/blob/main/2026/day2.py) |[Fulminating Farmland](https://adventofcode.com/2026/day/2) |  31.01 ms | 32.87 ms | 82 |
+| 03  | | [Day3](https://github.com/Landcruiser87/AdventOfCode/blob/main/2026/day3.py) |[Foggy Forest](https://adventofcode.com/2026/day/3) | ms | ms |  |
 ### 🎄Setup🎄
 
 First export your cookie session with AOC with the google chrome developer tools  (Literally just go copy it)
