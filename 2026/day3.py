@@ -87,6 +87,9 @@ class Perichor():
         self.map_trees()
         for point in self.points:
             self.is_square(point)
+    
+    def rotate_map(self):
+        pass
 
 def problem_solver(dataset:list, part:int)->int:
     forest = Perichor(fmap=dataset)
@@ -94,7 +97,7 @@ def problem_solver(dataset:list, part:int)->int:
         forest.count_squares()
         return len(forest.visited)
     elif part == 2:
-        pass
+        forest.rotate_map()
 
 @log_time
 def part_A():
@@ -175,6 +178,9 @@ if __name__ == "__main__":
 
 #So...  lets look for tree's in the same row. 
 #Generate all coordinate combinations
-#Then see if they're 
+#Store visited coords in a frozenset and iterate
 ########################################################
 #Part B Notes
+#Annoyingly, we now learned the map can be rotated in any orientation
+#Sooooo maybe it works?
+
