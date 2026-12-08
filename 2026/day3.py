@@ -41,6 +41,9 @@ class Perichor():
             return True
     
     def rotate_squares(self):
+        #Instead of focusing on the row, now we'll make all point combinations,
+        #rotate them by taking the negative difference of the two point
+        #combinations and treat that as the first part of the square no matter what
         for p1, p2 in combinations(self.points, 2):
             dr = p2[0] - p1[0]
             dc = p2[1] - p1[1]
@@ -200,4 +203,3 @@ if __name__ == "__main__":
 #Annoyingly, we now learned the map can be rotated in any orientation
 #I think i can just flip the signs of the points as we look for squares?
 #Having a tougher time with part b
-
