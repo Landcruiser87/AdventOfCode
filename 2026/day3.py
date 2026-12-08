@@ -63,12 +63,18 @@ class Perichor():
             if dist != dist_dos:
                 continue
 
-            diag_p = r_possible[0][1] + dist, r_possible[0][0] + dist_dos
+            diag_p = r_possible[0][0] + dist, r_possible[0][1] + dist_dos
             if diag_p in self.points:
                 square:frozenset = frozenset((r_possible[0], r_possible[1], vert_p, diag_p))
                 if square not in self.visited:
                     self.visited.add(square)
-
+            ###### > dist
+            #
+            #
+            #
+            #
+            #dist_dos
+            #v
     def map_trees(self):
         self.height = len(self.fmap)
         self.width = len(self.fmap[0])
@@ -96,14 +102,14 @@ def part_A():
     #to check your cache status when you need cache nooooow call J.... G.... WENTWORTH. 
     support._877_cache_now()
     #Pull puzzle description and testdata
-    tellstory, testdata = support.pull_puzzle(DAY, YEAR, 1, False, -2, strip=True)
+    tellstory, testdata = support.pull_puzzle(DAY, YEAR, 1, False, -3, strip=True)
     console.log(f"{tellstory}")
     logger.info("testdata table")
     [logger.info(row) for row in testdata]
     #Solve puzzle w/testcase
     testcase = problem_solver(testdata, 1)
     #Assert testcase
-    assert testcase == 5, f"Test case A failed returned:{testcase}"
+    assert testcase == 2, f"Test case A failed returned:{testcase}"
     logger.info(f"Test case passed for part A")
     #Solve puzzle with full dataset
     answerA = problem_solver(data, 1)
@@ -132,7 +138,7 @@ def main():
     data = support.pull_inputdata(DAY, YEAR, strip=False)
     # Solve part A
     resultA = part_A()
-    fails = [78]
+    fails = [63, 78]
     if resultA in fails:
         logger.warning(f"Answer already submitted\nAnswer: {resultA}")
         exit()
