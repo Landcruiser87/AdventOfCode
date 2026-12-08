@@ -16,11 +16,13 @@ YEAR:int = 2026 #datetime.now().year
 
 @dataclass
 class Perichor():
-    height :int = 0
-    width  :int = 0
-    fmap   :list = field(default_factory=list)
-    points :list = field(default_factory=list)
-    visited:set = field(default_factory=set)
+    height     :int = 0
+    width      :int = 0
+    part       :int = 0
+    fmap       :list = field(default_factory=list)
+    points     :list = field(default_factory=list)
+    points_set :list = field(default_factory=set)
+    visited    :set = field(default_factory=set)
     
     def subtract(self, start:int, finish:int):
         return start - finish
@@ -37,7 +39,21 @@ class Perichor():
             return False
         else:
             return True
-        
+    
+    def rotate_squares(self):
+        for p1, p2 in combinations(self.points, 2):
+            dr = p2[0] - p1[0]
+            dc = p2[1] - p1[1]
+
+            # Check both 90-degree rotations from edge (p1, p2)
+            for rot_r, rot_c in ((-dc, dr), (dc, -dr)):
+                p3 = (p1[0] + rot_r, p1[1] + rot_c)
+                p4 = (p2[0] + rot_r, p2[1] + rot_c)
+
+                if p3 in self.points_set and p4 in self.points_set:
+                    square = frozenset((p1, p2, p3, p4))
+                    self.visited.add(square)
+
     def is_square(self, point:tuple)->bool:
         row_possibles = [x for x in self.points if x[0] == point[0]]
         #Generate all pair combinations along each row
@@ -68,13 +84,7 @@ class Perichor():
                 square:frozenset = frozenset((r_possible[0], r_possible[1], vert_p, diag_p))
                 if square not in self.visited:
                     self.visited.add(square)
-            ###### > dist
-            #
-            #
-            #
-            #
-            #dist_dos
-            #v
+
     def map_trees(self):
         self.height = len(self.fmap)
         self.width = len(self.fmap[0])
@@ -82,22 +92,28 @@ class Perichor():
             for col in range(self.width):
                 if self.fmap[row][col] == "#":
                     self.points.append((row, col))
+        self.points_set = set(self.points)
 
     def count_squares(self):
         self.map_trees()
-        for point in self.points:
-            self.is_square(point)
-    
-    def rotate_map(self):
-        pass
-
+        if self.part == 1:
+            for point in self.points:
+                self.is_square(point)
+        else:
+            self.rotate_squares()    
+    #Layout
+    ###### > dist
+    #
+    #
+    #
+    #
+    #dist_dos
+    #v    
 def problem_solver(dataset:list, part:int)->int:
     forest = Perichor(fmap=dataset)
-    if part == 1:
-        forest.count_squares()
-        return len(forest.visited)
-    elif part == 2:
-        forest.rotate_map()
+    forest.part = part
+    forest.count_squares()
+    return len(forest.visited)
 
 @log_time
 def part_A():
@@ -164,7 +180,7 @@ def main():
     logger.info(f"Lines of code: {LOC}")
 
     #Delete the cache after submission
-    # support._877_cache_now(".cache", True)
+    support._877_cache_now(".cache", True)
     
 if __name__ == "__main__":
     main()
@@ -182,5 +198,6 @@ if __name__ == "__main__":
 ########################################################
 #Part B Notes
 #Annoyingly, we now learned the map can be rotated in any orientation
-#Sooooo maybe it works?
+#I think i can just flip the signs of the points as we look for squares?
+#Having a tougher time with part b
 
